@@ -1,0 +1,31 @@
+import prisma from "../config/prisma";
+// GET ALL
+export const getAll = async () => {
+return await prisma.mahasiswa.findMany();
+};
+// GET BY ID
+export const getById = async (id) => {
+return await prisma.mahasiswa.findUnique({
+where: { id: Number(id) },
+});
+};
+// CREATE
+export const create = async (data) => {
+return await prisma.mahasiswa.create({
+data,
+
+});
+};
+// UPDATE
+export const update = async (id, data) => {
+return await prisma.mahasiswa.update({
+where: { id: Number(id) },
+data,
+});
+};
+// DELETE
+export const remove = async (id) => {
+return await prisma.mahasiswa.delete({
+where: { id: Number(id) },
+});
+};
